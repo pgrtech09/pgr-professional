@@ -1029,3 +1029,10 @@
     grid-template-columns: 1fr;
   }
 }
+.brand-logo {
+  width: 66px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  border-radius: 5px;
+}
