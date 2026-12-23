@@ -130,7 +130,11 @@ function App() {
       <header className="header">
         <nav className="navbar container">
           <a href="#home" className="brand">
-            <span className="brand-mark">P</span>
+            <img
+              src="https://raw.githubusercontent.com/pgrtech09/pgr-professional/main/public/pgr-logo.webp"
+              alt="PGR Tech Logo"
+              className="brand-logo"
+            />
             <span className="brand-text">
               PGR<span className="brand-blue">.</span>
               <small>PROFESSIONAL</small>
