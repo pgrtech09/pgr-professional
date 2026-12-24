@@ -137,7 +137,7 @@ function App() {
             />
             <span className="brand-text">
               PGR<span className="brand-blue">.</span>
-              <small>PROFESSIONAL</small>
+              <small>TECHNOLOGIES</small>
             </span>
           </a>
 
@@ -394,13 +394,13 @@ function App() {
             <div className="about-visual">
               <div className="about-square">
                 <span className="about-big">PGR</span>
-                <span className="about-small">PROFESSIONAL</span>
+                <span className="about-small">TECHNOLOGIES</span>
                 <div className="about-decoration">✧</div>
               </div>
             </div>
 
             <div className="about-content">
-              <div className="eyebrow">ABOUT PGR PROFESSIONAL</div>
+              <div className="eyebrow">ABOUT PGR TECHNOLOGIES</div>
 
               <h2>
                 Technology with
@@ -409,7 +409,7 @@ function App() {
               </h2>
 
               <p>
-                PGR Professional is a digital development brand focused on
+                PGR Technologies is a digital development brand focused on
                 building useful, accessible and thoughtfully designed software
                 solutions.
               </p>
@@ -490,7 +490,7 @@ function App() {
                 <a
                   className="button button-primary"
                   href={`mailto:${email}?subject=${encodeURIComponent(
-                    'Project Enquiry - PGR Professional'
+                    'Project Enquiry - PGR Technologies'
                   )}`}
                 >
                   Email Us ↗
@@ -499,7 +499,7 @@ function App() {
                 <a
                   className="button button-secondary"
                   href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
-                    'Hello PGR Professional, I would like to discuss a project.'
+                    'Hello PGR Technologies, I would like to discuss a project.'
                   )}`}
                   target="_blank"
                   rel="noreferrer"
@@ -524,7 +524,7 @@ function App() {
 
             <span className="brand-text">
               PGR<span className="brand-blue">.</span>
-              <small>PROFESSIONAL</small>
+              <small>TECHNOLOGIES</small>
             </span>
           </a>
 
@@ -535,7 +535,7 @@ function App() {
 
         <div className="container footer-bottom">
           <span>
-            © {new Date().getFullYear()} PGR Professional. All rights reserved.
+            © {new Date().getFullYear()} PGR Technologies. All rights reserved.
           </span>
 
           <span>Designed with purpose.</span>
