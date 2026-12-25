@@ -1047,3 +1047,44 @@
   display: block;
   border-radius: 5px;
 }
+/* SEO CONTENT SECTION */
+.seo-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.seo-section .section-heading {
+  margin-bottom: 30px;
+}
+
+.seo-section > .container > p {
+  max-width: 900px;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+
+.seo-section h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+.seo-section h3 + p {
+  max-width: 900px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+  .seo-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .seo-section h3 {
+    font-size: 19px;
+  }
+}
