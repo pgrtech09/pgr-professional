@@ -1,4 +1,5 @@
 
+import { useEffect } from 'react';
 import './App.css';
 
 const services = [
@@ -38,6 +39,55 @@ function WebsiteDevelopment() {
   const email = 'pgr.tech09@gmail.com';
   const whatsapp = '9866604959';
 
+  useEffect(() => {
+    const pageTitle =
+      'Website Development Services in India | PGR Technologies';
+
+    const description =
+      'PGR Technologies offers business website development, responsive web design, React websites and landing pages for businesses in Karimnagar, Telangana and across India.';
+
+    document.title = pageTitle;
+
+    let metaDescription = document.querySelector(
+      'meta[name="description"]'
+    ) as HTMLMetaElement | null;
+
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta');
+      metaDescription.name = 'description';
+      document.head.appendChild(metaDescription);
+    }
+
+    metaDescription.content = description;
+
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    ) as HTMLLinkElement | null;
+
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+
+    canonical.href =
+      'https://www.pgrtechnologies.in/website-development';
+
+    return () => {
+      document.title =
+        'PGR Technologies | Web Development, Software & AI Solutions';
+
+      if (metaDescription) {
+        metaDescription.content =
+          'PGR Technologies provides professional website development, custom software, AI solutions and digital services for businesses in India and worldwide.';
+      }
+
+      if (canonical) {
+        canonical.href = 'https://www.pgrtechnologies.in/';
+      }
+    };
+  }, []);
+
   return (
     <div className="website">
       <header className="header">
@@ -63,7 +113,6 @@ function WebsiteDevelopment() {
       <main>
         <section className="hero section">
           <div className="hero-glow" />
-
           <div className="container">
             <div className="hero-content">
               <div className="eyebrow">
