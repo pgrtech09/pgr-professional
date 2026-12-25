@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
 import WebsiteDevelopment from './WebsiteDevelopment';
 
@@ -287,13 +287,102 @@ function ProjectPreview({ visual }: { visual: ProjectVisualName }) {
         )}
       </div>
 
-      <span className="project-number">{visual === 'workspace' ? '01' : visual === 'attendance' ? '02' : '03'}</span>
+      <span className="project-number">
+        {visual === 'workspace'
+          ? '01'
+          : visual === 'attendance'
+            ? '02'
+            : '03'}
+      </span>
+    </div>
+  );
+}
+
+function HeroVisual() {
+  return (
+    <div className="hero-visual">
+      <div className="hero-visual-label">
+        <span className="status-dot" />
+        IDEAS INTO DIGITAL EXPERIENCES
+      </div>
+
+      <div className="visual-orbit orbit-one" />
+      <div className="visual-orbit orbit-two" />
+
+      <div className="hero-visual-cross cross-one" />
+      <div className="hero-visual-cross cross-two" />
+
+      <div className="visual-core">
+        <span className="core-topline">EST. PGR TECH</span>
+        <div className="core-symbol">PGR</div>
+        <span>DIGITAL SOLUTIONS</span>
+      </div>
+
+      <div className="float-card float-card-top">
+        <span className="card-icon">
+          <ServiceIcon name="code" />
+        </span>
+        <div>
+          <strong>Web Development</strong>
+          <small>Modern & Responsive</small>
+        </div>
+      </div>
+
+      <div className="float-card float-card-bottom">
+        <span className="card-icon">✧</span>
+        <div>
+          <strong>Smart Solutions</strong>
+          <small>Built for real needs</small>
+        </div>
+      </div>
+
+      <div className="hero-visual-index">
+        <span>01</span>
+        <span className="hero-index-line" />
+        <span>BUILD / CREATE / IMPROVE</span>
+      </div>
     </div>
   );
 }
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (window.location.pathname === '/website-development') {
+      return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      return;
+    }
+
+    const elements = document.querySelectorAll(
+      '.section-heading, .service-card, .project-card, .about-content, .process-card, .contact-card'
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -35px 0px',
+      }
+    );
+
+    elements.forEach((element) => {
+      element.classList.add('reveal-ready');
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   if (window.location.pathname === '/website-development') {
     return <WebsiteDevelopment />;
@@ -369,73 +458,70 @@ function App() {
         {/* HERO */}
         <section className="hero section" id="home">
           <div className="hero-glow" />
+          <div className="hero-background-grid" />
+          <div className="hero-background-orb" />
 
           <div className="container hero-grid">
             <div className="hero-content">
-              <div className="eyebrow">
+              <div className="eyebrow hero-eyebrow">
                 <span className="status-dot" />
                 INDEPENDENT DIGITAL DEVELOPMENT
               </div>
 
+              <div className="hero-overline">
+                TECHNOLOGY. DESIGN. PURPOSE.
+              </div>
+
               <h1>
-                Building Digital
+                We turn bold
                 <br />
-                Experiences That
+                ideas into
                 <br />
                 <span className="gradient-text">
-                  Move Business Forward.
+                  digital reality.
                 </span>
               </h1>
 
               <p className="hero-description">
-                We create modern websites, powerful web applications and
-                intelligent automation solutions to help businesses grow
-                digitally.
+                PGR Technologies builds modern websites, web applications
+                and intelligent digital solutions that help businesses
+                work smarter and move forward.
               </p>
 
               <div className="hero-actions">
                 <a href="#contact" className="button button-primary">
-                  Start a Project ↗
+                  Start a Project <span>↗</span>
                 </a>
 
                 <a href="#projects" className="button button-secondary">
-                  Explore Our Work →
+                  Explore Our Work <span>→</span>
                 </a>
               </div>
 
               <div className="hero-note">
                 <span className="note-line" />
-                Quality development. Thoughtful solutions. Reliable delivery.
-              </div>
-            </div>
-
-            <div className="hero-visual">
-              <div className="visual-orbit orbit-one" />
-              <div className="visual-orbit orbit-two" />
-
-              <div className="visual-core">
-                <div className="core-symbol">PGR</div>
-                <span>DIGITAL SOLUTIONS</span>
+                Thoughtful design. Practical technology. Purposeful development.
               </div>
 
-              <div className="float-card float-card-top">
-                <span className="card-icon">
-                  <ServiceIcon name="code" />
-                </span>
+              <div className="hero-proof">
                 <div>
-                  <strong>Web Development</strong>
-                  <small>Modern & Responsive</small>
+                  <strong>01</strong>
+                  <span>IDEA FIRST</span>
                 </div>
-              </div>
-
-              <div className="float-card float-card-bottom">
-                <span className="card-icon">✧</span>
+                <span className="proof-divider" />
                 <div>
-                  <strong>Smart Solutions</strong>
-                  <small>Built for real needs</small>
+                  <strong>02</strong>
+                  <span>BUILT WITH CARE</span>
+                </div>
+                <span className="proof-divider" />
+                <div>
+                  <strong>03</strong>
+                  <span>MADE TO WORK</span>
                 </div>
               </div>
             </div>
+
+            <HeroVisual />
           </div>
 
           <div className="hero-bottom container">
@@ -463,26 +549,23 @@ function App() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <div className="eyebrow">WHAT WE DO</div>
+                <div className="eyebrow">WHAT WE DO / 01</div>
                 <h2>
-                  Solutions built
+                  Technology shaped
                   <br />
                   <span className="gradient-text">around your goals.</span>
                 </h2>
               </div>
 
               <p>
-                From a first business website to a complete web application, we
-                help turn ideas into practical digital solutions.
+                From a first business website to a complete web application,
+                we help turn ideas into practical digital solutions.
               </p>
             </div>
 
             <div className="services-grid">
               {services.map((service, index) => (
-                <article
-                  className="service-card"
-                  key={service.title}
-                >
+                <article className="service-card" key={service.title}>
                   <div className="service-top">
                     <span className="service-icon">
                       <ServiceIcon name={service.icon} />
@@ -494,7 +577,6 @@ function App() {
                   </div>
 
                   <h3>{service.title}</h3>
-
                   <p>{service.description}</p>
 
                   <div className="tag-list">
@@ -520,7 +602,7 @@ function App() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <div className="eyebrow">WHAT WE DO</div>
+                <div className="eyebrow">OUR APPROACH / 02</div>
                 <h2>
                   Technology that
                   <br />
@@ -581,7 +663,7 @@ function App() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <div className="eyebrow">SELECTED WORK</div>
+                <div className="eyebrow">SELECTED WORK / 03</div>
                 <h2>
                   Ideas into
                   <br />
@@ -609,7 +691,6 @@ function App() {
                     </span>
 
                     <h3>{project.title}</h3>
-
                     <p>{project.description}</p>
 
                     <div className="tag-list">
@@ -645,7 +726,7 @@ function App() {
             </div>
 
             <div className="about-content">
-              <div className="eyebrow">ABOUT PGR TECHNOLOGIES</div>
+              <div className="eyebrow">ABOUT PGR TECHNOLOGIES / 04</div>
 
               <h2>
                 Technology with
@@ -668,18 +749,10 @@ function App() {
               </p>
 
               <div className="about-points">
-                <div>
-                  <span>✓</span> User-focused development
-                </div>
-                <div>
-                  <span>✓</span> Responsive experiences
-                </div>
-                <div>
-                  <span>✓</span> Clear communication
-                </div>
-                <div>
-                  <span>✓</span> Practical technology
-                </div>
+                <div><span>✓</span> User-focused development</div>
+                <div><span>✓</span> Responsive experiences</div>
+                <div><span>✓</span> Clear communication</div>
+                <div><span>✓</span> Practical technology</div>
               </div>
 
               <a href="#contact" className="button button-primary">
@@ -693,13 +766,13 @@ function App() {
         <section className="section process-section">
           <div className="container">
             <div className="section-heading centered">
-              <div className="eyebrow">HOW WE WORK</div>
+              <div className="eyebrow">HOW WE WORK / 05</div>
 
               <h2>
-                Simple process.
+                Clear process.
                 <br />
                 <span className="gradient-text">
-                  Meaningful results.
+                  Thoughtful execution.
                 </span>
               </h2>
             </div>
@@ -728,10 +801,10 @@ function App() {
               <div className="eyebrow">HAVE A PROJECT IN MIND?</div>
 
               <h2>
-                Let's build something
+                Your next idea
                 <br />
                 <span className="gradient-text">
-                  great together.
+                  starts here.
                 </span>
               </h2>
 
@@ -787,7 +860,6 @@ function App() {
           </a>
 
           <p>Building useful digital experiences.</p>
-
           <a href="#home">Back to top ↑</a>
         </div>
 
