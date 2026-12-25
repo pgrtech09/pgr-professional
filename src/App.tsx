@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import './App.css';
+import WebsiteDevelopment from './WebsiteDevelopment';
 
 type ServiceIconName =
   | 'globe'
@@ -293,6 +294,10 @@ function ProjectPreview({ visual }: { visual: ProjectVisualName }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  if (window.location.pathname === '/website-development') {
+    return <WebsiteDevelopment />;
+  }
 
   const email = 'pgr.tech09@gmail.com';
   const whatsapp = '9866604959';
