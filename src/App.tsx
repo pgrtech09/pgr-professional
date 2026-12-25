@@ -181,12 +181,12 @@ function App() {
               </div>
 
               <h1>
-  PGR Technologies
-  <br />
-  <span className="gradient-text">
-    Web, Software & AI Solutions.
-  </span>
-</h1>
+                Building Digital
+                <br />
+                Experiences That
+                <br />
+                <span className="gradient-text">Move Business Forward.</span>
+              </h1>
 
               <p className="hero-description">
                 We create modern websites, powerful web applications and
@@ -394,7 +394,7 @@ function App() {
             <div className="about-visual">
               <div className="about-square">
                 <span className="about-big">PGR</span>
-                <span className="about-small">TECHNOLOGIES</span>
+                <span className="about-small">PROFESSIONAL</span>
                 <div className="about-decoration">✧</div>
               </div>
             </div>
@@ -482,8 +482,8 @@ function App() {
               </h2>
 
               <p>
-                Tell us about your idea. Let's discuss how we can help turn it
-                into a practical digital solution.
+                Tell us about your idea. Let's discuss how PGR Technologies can
+                help turn it into a practical digital solution.
               </p>
 
               <div className="contact-actions">
