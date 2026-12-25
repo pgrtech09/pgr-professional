@@ -181,12 +181,12 @@ function App() {
               </div>
 
               <h1>
-                Building Digital
-                <br />
-                Experiences That
-                <br />
-                <span className="gradient-text">Move Business Forward.</span>
-              </h1>
+  PGR Technologies
+  <br />
+  <span className="gradient-text">
+    Web, Software & AI Solutions.
+  </span>
+</h1>
 
               <p className="hero-description">
                 We create modern websites, powerful web applications and
