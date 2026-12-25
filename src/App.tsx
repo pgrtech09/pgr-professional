@@ -1,51 +1,71 @@
+
 import { useState } from 'react';
 import './App.css';
 
-const services = [
+type ServiceIconName =
+  | 'globe'
+  | 'code'
+  | 'layout'
+  | 'building'
+  | 'calendar'
+  | 'shopping'
+  | 'automation';
+
+type ProjectVisualName = 'workspace' | 'attendance' | 'business';
+
+const logoUrl =
+  'https://raw.githubusercontent.com/pgrtech09/pgr-professional/main/public/pgr-logo.webp';
+
+const services: {
+  icon: ServiceIconName;
+  title: string;
+  description: string;
+  tags: string[];
+}[] = [
   {
-    icon: '◈',
+    icon: 'globe',
     title: 'Business Websites',
     description:
       'Professional and responsive websites that establish your online presence and help customers connect with your business.',
     tags: ['React', 'Responsive', 'SEO'],
   },
   {
-    icon: '⌘',
+    icon: 'code',
     title: 'React Web Applications',
     description:
       'Modern web applications with interactive dashboards, authentication and database integration.',
     tags: ['React', 'JavaScript', 'Supabase'],
   },
   {
-    icon: '▣',
+    icon: 'layout',
     title: 'Landing Pages',
     description:
       'Attractive landing pages designed to introduce your products, services and business.',
     tags: ['UI Design', 'Responsive', 'Performance'],
   },
   {
-    icon: '▦',
+    icon: 'building',
     title: 'College Management Systems',
     description:
       'Digital solutions for academic administration, student records and faculty workflows.',
     tags: ['React', 'Database', 'Dashboards'],
   },
   {
-    icon: '◷',
+    icon: 'calendar',
     title: 'Attendance Management',
     description:
       'Smart attendance solutions with organized records, reports and management dashboards.',
     tags: ['React', 'Supabase', 'Reports'],
   },
   {
-    icon: '◇',
+    icon: 'shopping',
     title: 'E-commerce Websites',
     description:
       'Online shopping experiences with product catalogues, shopping carts and order management.',
     tags: ['React', 'Database', 'Integration'],
   },
   {
-    icon: '⌘',
+    icon: 'automation',
     title: 'Python Automation',
     description:
       'Automation solutions that reduce repetitive tasks and improve everyday workflows.',
@@ -53,7 +73,14 @@ const services = [
   },
 ];
 
-const projects = [
+const projects: {
+  number: string;
+  title: string;
+  category: string;
+  description: string;
+  technologies: string[];
+  visual: ProjectVisualName;
+}[] = [
   {
     number: '01',
     title: 'WorkSphere',
@@ -61,6 +88,7 @@ const projects = [
     description:
       'A workspace management application concept for organizing projects, tasks and institutional workflows.',
     technologies: ['React', 'Supabase', 'Tailwind CSS'],
+    visual: 'workspace',
   },
   {
     number: '02',
@@ -69,6 +97,7 @@ const projects = [
     description:
       'An attendance management project focused on maintaining records and presenting organized information.',
     technologies: ['JavaScript', 'Python', 'Database'],
+    visual: 'attendance',
   },
   {
     number: '03',
@@ -77,6 +106,7 @@ const projects = [
     description:
       'A demonstration concept showcasing responsive layouts and modern business website experiences.',
     technologies: ['HTML', 'CSS', 'JavaScript'],
+    visual: 'business',
   },
 ];
 
@@ -103,20 +133,169 @@ const process = [
   },
 ];
 
+const navItems = [
+  ['Home', '#home'],
+  ['Services', '#services'],
+  ['Projects', '#projects'],
+  ['About', '#about'],
+  ['Contact', '#contact'],
+];
+
+function ServiceIcon({ name }: { name: ServiceIconName }) {
+  const commonProps = {
+    width: 27,
+    height: 27,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.7,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true as const,
+  };
+
+  const icons = {
+    globe: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18" />
+        <path d="M12 3a15 15 0 0 1 0 18" />
+        <path d="M12 3a15 15 0 0 0 0 18" />
+      </>
+    ),
+    code: (
+      <>
+        <path d="m8 8-4 4 4 4" />
+        <path d="m16 8 4 4-4 4" />
+        <path d="m14 5-4 14" />
+      </>
+    ),
+    layout: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M3 9h18M9 9v12" />
+      </>
+    ),
+    building: (
+      <>
+        <rect x="4" y="3" width="16" height="18" rx="1" />
+        <path d="M9 21v-4h6v4M8 7h2m4 0h2M8 11h2m4 0h2" />
+      </>
+    ),
+    calendar: (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M16 3v4M8 3v4M3 10h18" />
+        <path d="m9 15 2 2 4-4" />
+      </>
+    ),
+    shopping: (
+      <>
+        <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6" />
+        <circle cx="10" cy="20" r="1" />
+        <circle cx="18" cy="20" r="1" />
+      </>
+    ),
+    automation: (
+      <>
+        <path d="M12 3v3M12 18v3M3 12h3m12 0h3" />
+        <path d="m5.6 5.6 2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" />
+        <circle cx="12" cy="12" r="4" />
+      </>
+    ),
+  };
+
+  return <svg {...commonProps}>{icons[name]}</svg>;
+}
+
+function ProjectPreview({ visual }: { visual: ProjectVisualName }) {
+  return (
+    <div className={`project-art project-art--${visual}`}>
+      <div className="art-window">
+        <div className="art-toolbar">
+          <i />
+          <i />
+          <i />
+          <span>PGR / {visual.toUpperCase()}</span>
+        </div>
+
+        {visual === 'workspace' && (
+          <div className="art-content">
+            <div className="art-sidebar">
+              <b />
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="art-main">
+              <b />
+              <div className="art-boxes">
+                <i />
+                <i />
+                <i />
+              </div>
+              <div className="art-chart" />
+            </div>
+          </div>
+        )}
+
+        {visual === 'attendance' && (
+          <div className="art-content attendance-preview">
+            <div className="art-sidebar">
+              <b />
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="art-main">
+              <b />
+              <div className="art-boxes">
+                <i />
+                <i />
+                <i />
+              </div>
+              <div className="attendance-table">
+                <i />
+                <i />
+                <i />
+                <i />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {visual === 'business' && (
+          <div className="business-preview">
+            <div className="business-preview-heading">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="business-preview-hero">
+              <b />
+              <span />
+              <span />
+              <i />
+            </div>
+            <div className="business-preview-cards">
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
+        )}
+      </div>
+
+      <span className="project-number">{visual === 'workspace' ? '01' : visual === 'attendance' ? '02' : '03'}</span>
+    </div>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Replace these with your real business contact details.
   const email = 'pgr.tech09@gmail.com';
   const whatsapp = '9866604959';
-
-  const navItems = [
-    ['Home', '#home'],
-    ['Services', '#services'],
-    ['Projects', '#projects'],
-    ['About', '#about'],
-    ['Contact', '#contact'],
-  ];
 
   return (
     <div className="website">
@@ -129,10 +308,14 @@ function App() {
       {/* NAVIGATION */}
       <header className="header">
         <nav className="navbar container">
-          <a href="#home" className="brand">
+          <a
+            href="#home"
+            className="brand"
+            onClick={() => setMenuOpen(false)}
+          >
             <img
-              src="https://raw.githubusercontent.com/pgrtech09/pgr-professional/main/public/pgr-logo.webp"
-              alt="PGR Tech Logo"
+              src={logoUrl}
+              alt="PGR Technologies logo"
               className="brand-logo"
             />
             <span className="brand-text">
@@ -144,15 +327,24 @@ function App() {
           <button
             className="menu-toggle"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
+            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
             aria-expanded={menuOpen}
+            aria-controls="main-navigation"
+            type="button"
           >
             {menuOpen ? '✕' : '☰'}
           </button>
 
-          <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
+          <div
+            className={`nav-links ${menuOpen ? 'open' : ''}`}
+            id="main-navigation"
+          >
             {navItems.map(([label, link]) => (
-              <a key={label} href={link} onClick={() => setMenuOpen(false)}>
+              <a
+                key={label}
+                href={link}
+                onClick={() => setMenuOpen(false)}
+              >
                 {label}
               </a>
             ))}
@@ -169,7 +361,7 @@ function App() {
       </header>
 
       <main>
-        {/* HERO SECTION */}
+        {/* HERO */}
         <section className="hero section" id="home">
           <div className="hero-glow" />
 
@@ -185,7 +377,9 @@ function App() {
                 <br />
                 Experiences That
                 <br />
-                <span className="gradient-text">Move Business Forward.</span>
+                <span className="gradient-text">
+                  Move Business Forward.
+                </span>
               </h1>
 
               <p className="hero-description">
@@ -220,7 +414,9 @@ function App() {
               </div>
 
               <div className="float-card float-card-top">
-                <span className="card-icon">⌘</span>
+                <span className="card-icon">
+                  <ServiceIcon name="code" />
+                </span>
                 <div>
                   <strong>Web Development</strong>
                   <small>Modern & Responsive</small>
@@ -278,9 +474,14 @@ function App() {
 
             <div className="services-grid">
               {services.map((service, index) => (
-                <article className="service-card" key={service.title}>
+                <article
+                  className="service-card"
+                  key={service.title}
+                >
                   <div className="service-top">
-                    <span className="service-icon">{service.icon}</span>
+                    <span className="service-icon">
+                      <ServiceIcon name={service.icon} />
+                    </span>
 
                     <span className="service-number">
                       {String(index + 1).padStart(2, '0')}
@@ -307,58 +508,69 @@ function App() {
         </section>
 
         {/* SEO CONTENT */}
-<section className="section seo-section" id="technology-solutions">
-  <div className="container">
-    <div className="section-heading">
-      <div>
-        <div className="eyebrow">WHAT WE DO</div>
-        <h2>
-          Technology that
-          <br />
-          <span className="gradient-text">moves businesses forward.</span>
-        </h2>
-      </div>
-    </div>
+        <section
+          className="section seo-section"
+          id="technology-solutions"
+        >
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <div className="eyebrow">WHAT WE DO</div>
+                <h2>
+                  Technology that
+                  <br />
+                  <span className="gradient-text">
+                    moves businesses forward.
+                  </span>
+                </h2>
+              </div>
+            </div>
 
-    <p>
-      PGR Technologies provides digital development services for businesses,
-      startups and organizations in India and worldwide. We focus on building
-      responsive websites, custom software applications and practical digital
-      solutions that help businesses improve their online presence and workflows.
-    </p>
+            <p>
+              PGR Technologies provides digital development services for
+              businesses, startups and organizations in India and worldwide.
+              We focus on building responsive websites, custom software
+              applications and practical digital solutions that help
+              businesses improve their online presence and workflows.
+            </p>
 
-    <h3>Website Development</h3>
-    <p>
-      We develop responsive, user-friendly websites for businesses, startups
-      and organizations. Our web development services include business websites,
-      landing pages, React applications and e-commerce websites.
-    </p>
+            <h3>Website Development</h3>
+            <p>
+              We develop responsive, user-friendly websites for businesses,
+              startups and organizations. Our web development services include
+              business websites, landing pages, React applications and
+              e-commerce websites.
+            </p>
 
-    <h3>Custom Software Development</h3>
-    <p>
-      We build software solutions based on business requirements, helping
-      organizations manage information, simplify processes and improve productivity.
-    </p>
+            <h3>Custom Software Development</h3>
+            <p>
+              We build software solutions based on business requirements,
+              helping organizations manage information, simplify processes
+              and improve productivity.
+            </p>
 
-    <h3>Artificial Intelligence Solutions</h3>
-    <p>
-      We explore AI-powered applications and automation solutions that can
-      help businesses improve efficiency and simplify everyday tasks.
-    </p>
+            <h3>Artificial Intelligence Solutions</h3>
+            <p>
+              We explore AI-powered applications and automation solutions
+              that can help businesses improve efficiency and simplify
+              everyday tasks.
+            </p>
 
-    <h3>Digital Services and Automation</h3>
-    <p>
-      We provide digital solutions and Python-based automation to help reduce
-      repetitive work and improve business workflows.
-    </p>
+            <h3>Digital Services and Automation</h3>
+            <p>
+              We provide digital solutions and Python-based automation to
+              help reduce repetitive work and improve business workflows.
+            </p>
 
-    <h3>Our Mission</h3>
-    <p>
-      Our mission is to make useful technology accessible to businesses through
-      reliable development, practical innovation and continuous improvement.
-    </p>
-  </div>
-</section>
+            <h3>Our Mission</h3>
+            <p>
+              Our mission is to make useful technology accessible to
+              businesses through reliable development, practical innovation
+              and continuous improvement.
+            </p>
+          </div>
+        </section>
+
         {/* PROJECTS */}
         <section className="section projects-section" id="projects">
           <div className="container">
@@ -373,50 +585,23 @@ function App() {
               </div>
 
               <p>
-                Explore project showcases and demonstrations representing our
-                development capabilities.
+                Explore project showcases and demonstrations representing
+                our development capabilities.
               </p>
             </div>
 
             <div className="projects-grid">
               {projects.map((project) => (
-                <article className="project-card" key={project.number}>
-                  <div className="project-art">
-                    <div className="art-window">
-                      <div className="art-toolbar">
-                        <i />
-                        <i />
-                        <i />
-                        <span>PGR / {project.number}</span>
-                      </div>
-
-                      <div className="art-content">
-                        <div className="art-sidebar">
-                          <b />
-                          <i />
-                          <i />
-                          <i />
-                        </div>
-
-                        <div className="art-main">
-                          <b />
-
-                          <div className="art-boxes">
-                            <i />
-                            <i />
-                            <i />
-                          </div>
-
-                          <div className="art-chart" />
-                        </div>
-                      </div>
-                    </div>
-
-                    <span className="project-number">{project.number}</span>
-                  </div>
+                <article
+                  className="project-card"
+                  key={project.number}
+                >
+                  <ProjectPreview visual={project.visual} />
 
                   <div className="project-info">
-                    <span className="eyebrow">{project.category}</span>
+                    <span className="eyebrow">
+                      {project.category}
+                    </span>
 
                     <h3>{project.title}</h3>
 
@@ -428,15 +613,17 @@ function App() {
                       ))}
                     </div>
 
-                    <span className="project-status">Project showcase</span>
+                    <span className="project-status">
+                      Project showcase
+                    </span>
                   </div>
                 </article>
               ))}
             </div>
 
             <p className="project-disclaimer">
-              Project descriptions are showcases. Features and live availability
-              should be verified before client presentation.
+              Project descriptions are showcases. Features and live
+              availability should be verified before client presentation.
             </p>
           </div>
         </section>
@@ -447,7 +634,7 @@ function App() {
             <div className="about-visual">
               <div className="about-square">
                 <span className="about-big">PGR</span>
-                <span className="about-small">PROFESSIONAL</span>
+                <span className="about-small">TECHNOLOGIES</span>
                 <div className="about-decoration">✧</div>
               </div>
             </div>
@@ -458,13 +645,15 @@ function App() {
               <h2>
                 Technology with
                 <br />
-                <span className="gradient-text">purpose and clarity.</span>
+                <span className="gradient-text">
+                  purpose and clarity.
+                </span>
               </h2>
 
               <p>
                 PGR Technologies is a digital development brand focused on
-                building useful, accessible and thoughtfully designed software
-                solutions.
+                building useful, accessible and thoughtfully designed
+                software solutions.
               </p>
 
               <p>
@@ -504,13 +693,18 @@ function App() {
               <h2>
                 Simple process.
                 <br />
-                <span className="gradient-text">Meaningful results.</span>
+                <span className="gradient-text">
+                  Meaningful results.
+                </span>
               </h2>
             </div>
 
             <div className="process-grid">
               {process.map((item) => (
-                <article className="process-card" key={item.number}>
+                <article
+                  className="process-card"
+                  key={item.number}
+                >
                   <span>{item.number}</span>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
@@ -531,12 +725,14 @@ function App() {
               <h2>
                 Let's build something
                 <br />
-                <span className="gradient-text">great together.</span>
+                <span className="gradient-text">
+                  great together.
+                </span>
               </h2>
 
               <p>
-                Tell us about your idea. Let's discuss how PGR Technologies can
-                help turn it into a practical digital solution.
+                Tell us about your idea. Let's discuss how PGR Technologies
+                can help turn it into a practical digital solution.
               </p>
 
               <div className="contact-actions">
@@ -573,7 +769,11 @@ function App() {
       <footer className="footer">
         <div className="container footer-main">
           <a href="#home" className="brand">
-            <span className="brand-mark">P</span>
+            <img
+              src={logoUrl}
+              alt="PGR Technologies logo"
+              className="brand-logo"
+            />
 
             <span className="brand-text">
               PGR<span className="brand-blue">.</span>
@@ -588,7 +788,8 @@ function App() {
 
         <div className="container footer-bottom">
           <span>
-            © {new Date().getFullYear()} PGR Technologies. All rights reserved.
+            © {new Date().getFullYear()} PGR Technologies. All rights
+            reserved.
           </span>
 
           <span>Designed with purpose.</span>
