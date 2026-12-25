@@ -306,6 +306,59 @@ function App() {
           </div>
         </section>
 
+        {/* SEO CONTENT */}
+<section className="section seo-section" id="technology-solutions">
+  <div className="container">
+    <div className="section-heading">
+      <div>
+        <div className="eyebrow">WHAT WE DO</div>
+        <h2>
+          Technology that
+          <br />
+          <span className="gradient-text">moves businesses forward.</span>
+        </h2>
+      </div>
+    </div>
+
+    <p>
+      PGR Technologies provides digital development services for businesses,
+      startups and organizations in India and worldwide. We focus on building
+      responsive websites, custom software applications and practical digital
+      solutions that help businesses improve their online presence and workflows.
+    </p>
+
+    <h3>Website Development</h3>
+    <p>
+      We develop responsive, user-friendly websites for businesses, startups
+      and organizations. Our web development services include business websites,
+      landing pages, React applications and e-commerce websites.
+    </p>
+
+    <h3>Custom Software Development</h3>
+    <p>
+      We build software solutions based on business requirements, helping
+      organizations manage information, simplify processes and improve productivity.
+    </p>
+
+    <h3>Artificial Intelligence Solutions</h3>
+    <p>
+      We explore AI-powered applications and automation solutions that can
+      help businesses improve efficiency and simplify everyday tasks.
+    </p>
+
+    <h3>Digital Services and Automation</h3>
+    <p>
+      We provide digital solutions and Python-based automation to help reduce
+      repetitive work and improve business workflows.
+    </p>
+
+    <h3>Our Mission</h3>
+    <p>
+      Our mission is to make useful technology accessible to businesses through
+      reliable development, practical innovation and continuous improvement.
+    </p>
+  </div>
+</section>
         {/* PROJECTS */}
         <section className="section projects-section" id="projects">
           <div className="container">
