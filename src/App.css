@@ -2053,3 +2053,109 @@ img {
     transform: none;
   }
 }
+/* =====================================
+   PGR TECHNOLOGIES — BIGGER TYPOGRAPHY
+===================================== */
+
+/* Main hero heading */
+.hero h1,
+.hero-section h1 {
+  font-size: clamp(42px, 5vw, 68px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -2px;
+  font-weight: 800;
+}
+
+/* Hero description */
+.hero p,
+.hero-section p {
+  font-size: 17px !important;
+  line-height: 1.8 !important;
+}
+
+/* Section headings */
+section h2 {
+  font-size: clamp(30px, 3.5vw, 44px) !important;
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+/* Subheadings */
+section h3 {
+  font-size: 21px !important;
+  line-height: 1.4;
+}
+
+/* Normal paragraphs */
+section p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Navigation links */
+header nav a,
+nav a {
+  font-size: 14px !important;
+  font-weight: 600;
+}
+
+/* Buttons */
+button,
+.btn,
+.button {
+  font-size: 14px !important;
+  font-weight: 700;
+}
+
+/* Service and project cards */
+.service-card h3,
+.project-card h3,
+.process-card h3 {
+  font-size: 20px !important;
+}
+
+.service-card p,
+.project-card p,
+.process-card p {
+  font-size: 15px !important;
+  line-height: 1.7;
+}
+
+/* Technology badges */
+.tech-stack span,
+.tech-item,
+.skill-tag,
+.tech-badge {
+  font-size: 13px !important;
+}
+
+/* Footer */
+footer p,
+footer a {
+  font-size: 14px;
+}
+
+/* Mobile typography */
+@media (max-width: 600px) {
+  .hero h1,
+  .hero-section h1 {
+    font-size: clamp(35px, 9vw, 46px) !important;
+  }
+
+  .hero p,
+  .hero-section p {
+    font-size: 15px !important;
+  }
+
+  section h2 {
+    font-size: 30px !important;
+  }
+
+  section h3 {
+    font-size: 19px !important;
+  }
+
+  section p {
+    font-size: 15px;
+  }
+}
